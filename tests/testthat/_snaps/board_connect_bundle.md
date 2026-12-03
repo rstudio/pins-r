@@ -101,42 +101,58 @@
 
     Code
       df <- data.frame(x = 1:2, y = c("a", "b"), stringsAsFactors = FALSE)
-      str(rsc_bundle_preview_data(df))
+      preview_json(rsc_bundle_preview_data(df))
     Output
-      List of 3
-       $ data   :'data.frame':	2 obs. of  2 variables:
-        ..$ x: int [1:2] 1 2
-        ..$ y: chr [1:2] "a" "b"
-       $ columns:List of 2
-        ..$ :List of 4
-        .. ..$ name : chr "x"
-        .. ..$ label: chr "x"
-        .. ..$ align: chr "right"
-        .. ..$ type : chr ""
-        ..$ :List of 4
-        .. ..$ name : chr "y"
-        .. ..$ label: chr "y"
-        .. ..$ align: chr "left"
-        .. ..$ type : chr ""
-       $ options:List of 2
-        ..$ columns:List of 1
-        .. ..$ max: num 10
-        ..$ rows   :List of 2
-        .. ..$ min  : num 1
-        .. ..$ total: int 2
+      {
+        "data": [
+          {
+            "x": 1,
+            "y": "a"
+          },
+          {
+            "x": 2,
+            "y": "b"
+          }
+        ],
+        "columns": [
+          {
+            "name": "x",
+            "label": "x",
+            "align": "right",
+            "type": ""
+          },
+          {
+            "name": "y",
+            "label": "y",
+            "align": "left",
+            "type": ""
+          }
+        ],
+        "options": {
+          "columns": {
+            "max": 10
+          },
+          "rows": {
+            "min": 1,
+            "total": 2
+          }
+        }
+      } 
     Code
-      str(rsc_bundle_preview_data(df, preview = FALSE))
+      preview_json(rsc_bundle_preview_data(df, preview = FALSE))
     Output
-      List of 2
-       $ data   : list()
-       $ columns: list()
+      {
+        "data": [],
+        "columns": []
+      } 
 
 ---
 
     Code
-      str(rsc_bundle_preview_data(NULL))
+      preview_json(rsc_bundle_preview_data(NULL))
     Output
-      List of 2
-       $ data   : list()
-       $ columns: list()
+      {
+        "data": [],
+        "columns": []
+      } 
 
