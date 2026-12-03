@@ -141,6 +141,6 @@ print.pins_hidden <- function(x, ...) {
 str.pins_hidden <- function(object, ...) {
   # R > 4.6 writes the space after "$ name:" itself (PR#18719), so add a
   # leading space only where str() output still starts with one
-  lead <- if (startsWith(utils::capture.output(str(1L)), " ")) " " else ""
+  lead <- if (startsWith(utils::capture.output(utils::str(1L)), " ")) " " else ""
   cat(lead, "<hidden>\n", sep = "")
 }
