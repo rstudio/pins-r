@@ -35,15 +35,15 @@ board <- board_temp()
 
 board |> pin_write(1:5, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20260923T005612Z-1d21e'
+#> Creating new version '20261203T214210Z-53bb9'
 #> Writing to pin 'x'
 board |> pin_write(letters, "y")
 #> Guessing `type = 'rds'`
-#> Creating new version '20260923T005612Z-be07d'
+#> Creating new version '20261203T214210Z-fcad4'
 #> Writing to pin 'y'
 board |> pin_write(runif(20), "z")
 #> Guessing `type = 'rds'`
-#> Creating new version '20260923T005612Z-cdad0'
+#> Creating new version '20261203T214210Z-2f927'
 #> Writing to pin 'z'
 
 board |> pin_list()

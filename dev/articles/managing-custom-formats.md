@@ -49,9 +49,12 @@ pin_name <- "mtcars-arrow"
 path <- fs::path_temp(fs::path_ext_set(pin_name, "arrow"))
 
 arrow::write_feather(mtcars, path, compression = "uncompressed")
+#> Warning in write_ipc_impl(x = x, sink = sink, version = version,
+#> chunk_size = chunk_size, : write_feather(version = 2) has been
+#> superseded by write_ipc_file().
 
 pin_upload(board, paths = path, name = pin_name)
-#> Creating new version '20260923T005621Z-99499'
+#> Creating new version '20261203T214218Z-7f019'
 ```
 
 Reading from the downloaded pin is straightforward;
@@ -64,6 +67,9 @@ returns a local path that can be piped to
 mtcars_download <- 
   pin_download(board, pin_name) |>
   arrow::read_feather()
+#> Warning in arrow::read_feather(pin_download(board, pin_name)): 'arrow::read_feather' is deprecated.
+#> Use 'read_ipc_file' instead.
+#> See help("Deprecated")
 
 head(mtcars_download)
 #> # A tibble: 6 × 11
@@ -102,7 +108,10 @@ This helper function is designed to work like
 ``` r
 
 pin_upload_arrow(board, x = mtcars, name = "mtcars-arrow2")
-#> Creating new version '20260923T005621Z-99499'
+#> Warning in write_ipc_impl(x = x, sink = sink, version = version,
+#> chunk_size = chunk_size, : write_feather(version = 2) has been
+#> superseded by write_ipc_file().
+#> Creating new version '20261203T214218Z-7f019'
 ```
 
 As before, you can pipe the result of
@@ -114,6 +123,9 @@ to your reader function:
 pin_download(board, name = "mtcars-arrow2") |>
   arrow::read_feather() |>
   head()
+#> Warning in arrow::read_feather(pin_download(board, name = "mtcars-arrow2")): 'arrow::read_feather' is deprecated.
+#> Use 'read_ipc_file' instead.
+#> See help("Deprecated")
 #> # A tibble: 6 × 11
 #>     mpg   cyl  disp    hp  drat    wt  qsec    vs    am  gear  carb
 #>   <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>

@@ -126,57 +126,57 @@ b <- board_temp(versioned = TRUE)
 
 b |> pin_write(1:10, "x", description = "10 numbers")
 #> Guessing `type = 'rds'`
-#> Creating new version '20260923T005614Z-e57c7'
+#> Creating new version '20261203T214212Z-1ee8d'
 #> Writing to pin 'x'
 b
 #> Pin board <pins_board_folder>
-#> Path: '/tmp/RtmpGC6St1/pins-19ad2af2e5de'
+#> Path: '/tmp/Rtmpp8DCL5/pins-1d5e38c3bff2'
 #> Cache size: 0
 
 b |> pin_meta("x")
 #> List of 13
 #>  $ file       : chr "x.rds"
-#>  $ file_size  : 'fs_bytes' int 62
-#>  $ pin_hash   : chr "e57c7180b0db5d0c"
+#>  $ file_size  : 'fs_bytes' int 61
+#>  $ pin_hash   : chr "1ee8d7b72dd32041"
 #>  $ type       : chr "rds"
 #>  $ title      : chr "x: a pinned integer vector"
 #>  $ description: chr "10 numbers"
 #>  $ tags       : NULL
 #>  $ urls       : NULL
-#>  $ created    : POSIXct[1:1], format: "2026-09-23 00:56:14"
+#>  $ created    : POSIXct[1:1], format: "2026-12-03 21:42:12"
 #>  $ api_version: int 1
 #>  $ user       : list()
 #>  $ name       : chr "x"
 #>  $ local      :List of 3
-#>   ..$ dir    : 'fs_path' chr "/tmp/RtmpGC6St1/pins-19ad2af2e5de/x/20260923T005614Z-e57c7"
+#>   ..$ dir    : 'fs_path' chr "/tmp/Rtmpp8DCL5/pins-1d5e38c3bff2/x/20261203T214212Z-1ee8d"
 #>   ..$ url    : NULL
-#>   ..$ version: chr "20260923T005614Z-e57c7"
+#>   ..$ version: chr "20261203T214212Z-1ee8d"
 b |> pin_read("x")
 #>  [1]  1  2  3  4  5  6  7  8  9 10
 
 # Add a new version
 b |> pin_write(2:11, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20260923T005614Z-8faad'
+#> Creating new version '20261203T214212Z-f5ec5'
 #> Writing to pin 'x'
 b |> pin_read("x")
-#>  [1]  1  2  3  4  5  6  7  8  9 10
+#>  [1]  2  3  4  5  6  7  8  9 10 11
 
 # Retrieve an older version
 b |> pin_versions("x")
 #> # A tibble: 2 × 3
 #>   version                created             hash 
 #>   <chr>                  <dttm>              <chr>
-#> 1 20260923T005614Z-8faad 2026-09-23 00:56:14 8faad
-#> 2 20260923T005614Z-e57c7 2026-09-23 00:56:14 e57c7
+#> 1 20261203T214212Z-1ee8d 2026-12-03 21:42:12 1ee8d
+#> 2 20261203T214212Z-f5ec5 2026-12-03 21:42:12 f5ec5
 b |> pin_read("x", version = .Last.value$version[[1]])
-#>  [1]  1  2  3  4  5  6  7  8  9 10
+#>  [1]  2  3  4  5  6  7  8  9 10 11
 # (Normally you'd specify the version with a string, but since the
 # version includes the date-time I can't do that in an example)
 
  # Pin with multiple types
  b |> pin_write(1:10, "y", type = c("rds", "json"))
-#> Creating new version '20260923T005614Z-10eeb'
+#> Creating new version '20261203T214212Z-5d9e6'
 #> Writing to pin 'y'
  b |> pin_read("y", type = "json")
 #>  [1]  1  2  3  4  5  6  7  8  9 10

@@ -100,14 +100,14 @@ multifactor authentication.
 
 - The functions in pins do not create a new bucket. You can create a new
   bucket from R with
-  [paws](https://paws-r.r-universe.dev/paws.storage/reference/s3_create_bucket.html).
+  [paws](https://rdrr.io/pkg/paws.storage/man/s3_create_bucket.html).
 
 - Some functions like
   [`pin_list()`](https://pins.rstudio.com/dev/reference/pin_list.md)
   will work for an S3 board, but don't return useful output.
 
 - You can pass arguments for
-  [paws.storage::s3_put_object](https://paws-r.r-universe.dev/paws.storage/reference/s3_put_object.html)
+  [paws.storage::s3_put_object](https://rdrr.io/pkg/paws.storage/man/s3_put_object.html)
   such as `Tagging` and `ServerSideEncryption` through the dots of
   [`pin_write()`](https://pins.rstudio.com/dev/reference/pin_read.md).
   (Note that these are separate from
