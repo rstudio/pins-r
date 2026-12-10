@@ -38,7 +38,7 @@ jobs:
         uses: posit-dev/with-connect@main
         with:
           # This license is valid until 2026-10-28
-          license: ${{ secrets.CONNECT_LICENSE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           version: ${{ matrix.version }}
           command: Rscript -e 'testthat::test_local(".", filter="board_connect")'
 
