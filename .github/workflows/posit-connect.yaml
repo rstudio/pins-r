@@ -45,6 +45,6 @@ jobs:
       - name: Run Connect integration tests
         uses: posit-dev/with-connect@0783dabdd24e360e985a4588ce1239c3dc31c542 # main
         with:
-          license: ${{ secrets.CONNECT_LICENSE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           version: ${{ matrix.version }}
           command: Rscript -e 'testthat::test_local(".", filter="board_connect")'

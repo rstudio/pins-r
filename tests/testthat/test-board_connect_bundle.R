@@ -42,17 +42,22 @@ test_that("generates index files", {
   )))
 })
 
+# Matches how rsc_bundle_preview() serializes the preview for Connect
+preview_json <- function(x) {
+  jsonlite::toJSON(x, auto_unbox = TRUE, pretty = TRUE)
+}
+
 test_that("generates preview data", {
   # for data frame
   expect_snapshot({
     df <- data.frame(x = 1:2, y = c("a", "b"), stringsAsFactors = FALSE)
-    str(rsc_bundle_preview_data(df))
-    str(rsc_bundle_preview_data(df, preview = FALSE))
+    preview_json(rsc_bundle_preview_data(df))
+    preview_json(rsc_bundle_preview_data(df, preview = FALSE))
   })
 
   # for NULL
   expect_snapshot({
-    str(rsc_bundle_preview_data(NULL))
+    preview_json(rsc_bundle_preview_data(NULL))
   })
 })
 
