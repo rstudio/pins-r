@@ -126,11 +126,11 @@ b <- board_temp(versioned = TRUE)
 
 b |> pin_write(1:10, "x", description = "10 numbers")
 #> Guessing `type = 'rds'`
-#> Creating new version '20261211T172501Z-1ee8d'
+#> Creating new version '20261211T175748Z-1ee8d'
 #> Writing to pin 'x'
 b
 #> Pin board <pins_board_folder>
-#> Path: '/tmp/Rtmp8ttvL9/pins-1c5766b4ae6c'
+#> Path: '/tmp/Rtmpm4nMGI/pins-1cbc2c42c6d2'
 #> Cache size: 0
 
 b |> pin_meta("x")
@@ -143,21 +143,21 @@ b |> pin_meta("x")
 #>  $ description: chr "10 numbers"
 #>  $ tags       : NULL
 #>  $ urls       : NULL
-#>  $ created    : POSIXct[1:1], format: "2026-12-11 17:25:01"
+#>  $ created    : POSIXct[1:1], format: "2026-12-11 17:57:48"
 #>  $ api_version: int 1
 #>  $ user       : list()
 #>  $ name       : chr "x"
 #>  $ local      :List of 3
-#>   ..$ dir    : 'fs_path' chr "/tmp/Rtmp8ttvL9/pins-1c5766b4ae6c/x/20261211T172501Z-1ee8d"
+#>   ..$ dir    : 'fs_path' chr "/tmp/Rtmpm4nMGI/pins-1cbc2c42c6d2/x/20261211T175748Z-1ee8d"
 #>   ..$ url    : NULL
-#>   ..$ version: chr "20261211T172501Z-1ee8d"
+#>   ..$ version: chr "20261211T175748Z-1ee8d"
 b |> pin_read("x")
 #>  [1]  1  2  3  4  5  6  7  8  9 10
 
 # Add a new version
 b |> pin_write(2:11, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20261211T172501Z-f5ec5'
+#> Creating new version '20261211T175748Z-f5ec5'
 #> Writing to pin 'x'
 b |> pin_read("x")
 #>  [1]  2  3  4  5  6  7  8  9 10 11
@@ -167,8 +167,8 @@ b |> pin_versions("x")
 #> # A tibble: 2 × 3
 #>   version                created             hash 
 #>   <chr>                  <dttm>              <chr>
-#> 1 20261211T172501Z-1ee8d 2026-12-11 17:25:01 1ee8d
-#> 2 20261211T172501Z-f5ec5 2026-12-11 17:25:01 f5ec5
+#> 1 20261211T175748Z-1ee8d 2026-12-11 17:57:48 1ee8d
+#> 2 20261211T175748Z-f5ec5 2026-12-11 17:57:48 f5ec5
 b |> pin_read("x", version = .Last.value$version[[1]])
 #>  [1]  2  3  4  5  6  7  8  9 10 11
 # (Normally you'd specify the version with a string, but since the
@@ -176,7 +176,7 @@ b |> pin_read("x", version = .Last.value$version[[1]])
 
  # Pin with multiple types
  b |> pin_write(1:10, "y", type = c("rds", "json"))
-#> Creating new version '20261211T172502Z-5d9e6'
+#> Creating new version '20261211T175748Z-5d9e6'
 #> Writing to pin 'y'
  b |> pin_read("y", type = "json")
 #>  [1]  1  2  3  4  5  6  7  8  9 10
