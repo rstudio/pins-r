@@ -40,17 +40,17 @@ pin_browse(board, name, version = NULL, local = FALSE)
 board <- board_temp(versioned = TRUE)
 board |> pin_write(1:10, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20261203T214208Z-1ee8d'
+#> Creating new version '20261211T172457Z-1ee8d'
 #> Writing to pin 'x'
 board |> pin_write(1:11, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20261203T214208Z-fb931'
+#> Creating new version '20261211T172458Z-fb931'
 #> Writing to pin 'x'
 board |> pin_write(1:12, "x")
 #> Guessing `type = 'rds'`
-#> Creating new version '20261203T214208Z-7c481'
+#> Creating new version '20261211T172458Z-7c481'
 #> Writing to pin 'x'
 
 board |> pin_browse("x", local = TRUE)
-#> ℹ Pin at </tmp/Rtmpp8DCL5/pins-1d5ee07869/x/20261203T214208Z-fb931>
+#> ℹ Pin at </tmp/Rtmp8ttvL9/pins-1c576f205e5f/x/20261211T172458Z-fb931>
 ```
